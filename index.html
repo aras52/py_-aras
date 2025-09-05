@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>زيوني</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@100;200;300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+            overflow-y: auto;
+            margin: 0;
+        }
+
+      
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -3;
+            overflow: hidden;
+        }
+
+        .background-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            filter: brightness(0.6) contrast(1.2) saturate(1.1);
+            background-image: url('https://github.com/aras52/telegram-/blob/main/IMG_20250905_170300_231.jpg?raw=true');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+     
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 30% 30%, rgba(55, 65, 81, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(17, 24, 39, 0.1) 0%, transparent 50%),
+                rgba(0, 0, 0, 0.4);
+            z-index: -2;
+        }
+
+       
+        .luxury-card {
+            background: rgba(0, 0, 0, 0.01);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            border-radius: 30px;
+            padding: 60px 50px 50px 50px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.05),
+                0 0 40px rgba(255, 255, 255, 0.01),
+                inset 0 1px 0 rgba(255, 255, 255, 0.01),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.01);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .luxury-card::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: -1px;
+            right: -1px;
+            bottom: -1px;
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.05) 0%, 
+                transparent 25%, 
+                rgba(55, 65, 81, 0.1) 50%, 
+                transparent 75%, 
+                rgba(255, 255, 255, 0.03) 100%);
+            border-radius: 30px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .luxury-card:hover {
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: 
+                0 15px 40px rgba(0, 0, 0, 0.08),
+                0 0 60px rgba(255, 255, 255, 0.02),
+                inset 0 1px 0 rgba(255, 255, 255, 0.02),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.02);
+            border-color: rgba(255, 255, 255, 0.03);
+            background: rgba(0, 0, 0, 0.02);
+        }
+
+        .luxury-card:hover::before {
+            opacity: 1;
+        }
+
+       
+        .avatar-container {
+            margin-bottom: 35px;
+            position: relative;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto;
+            border-radius: 20px;
+            background: linear-gradient(135deg, 
+                rgba(55, 65, 81, 0.2), 
+                rgba(17, 24, 39, 0.25), 
+                rgba(31, 41, 55, 0.15));
+            padding: 2px;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            position: relative;
+            box-shadow: 
+                0 15px 30px rgba(0, 0, 0, 0.1),
+                0 0 40px rgba(55, 65, 81, 0.1);
+        }
+
+        .avatar:hover {
+            transform: scale(1.05);
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.15),
+                0 0 60px rgba(55, 65, 81, 0.15);
+        }
+
+        .avatar-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 18px;
+            background: linear-gradient(135deg, 
+                rgba(0, 0, 0, 0.6), 
+                rgba(20, 20, 20, 0.4));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(15px);
+        }
+
+        .avatar-inner::before {
+            content: 'اضغط للصورة';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            color: rgba(255, 255, 255, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: normal;
+            opacity: 0;
+            transition: all 0.4s ease;
+            border-radius: 18px;
+            backdrop-filter: blur(10px);
+        }
+
+        .avatar:hover .avatar-inner::before {
+            opacity: 1;
+        }
+
+        .avatar-inner img {
+            width: 100%;
+            height: 100%;
+            border-radius: 16px;
+            object-fit: cover;
+        }
+
+        .default-image {
+            width: 100%;
+            height: 100%;
+            border-radius: 16px;
+            object-fit: cover;
+        }
+
+        .hidden-input {
+            display: none;
+        }
+
+      
+        .name {
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.9), 
+                rgba(55, 65, 81, 0.8), 
+                rgba(31, 41, 55, 0.7));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 25px;
+            letter-spacing: 3px;
+            filter: drop-shadow(0 0 20px rgba(55, 65, 81, 0.3));
+            font-family: 'Noto Sans Arabic', sans-serif;
+        }
+
+        
+        .info-section {
+            margin-bottom: 50px;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.3rem;
+            font-weight: 500;
+            transition: all 0.4s ease;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-item:hover {
+            color: rgba(255, 255, 255, 1);
+            transform: translateX(-5px);
+            padding-right: 10px;
+        }
+
+        .info-label {
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .info-value {
+            font-weight: bold;
+            color: rgba(55, 65, 81, 0.8);
+            filter: drop-shadow(0 0 8px rgba(55, 65, 81, 0.2));
+        }
+
+     
+        .social-section {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .social-link {
+            background: rgba(255, 255, 255, 0.01);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            border-radius: 22px;
+            padding: 25px 40px;
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 600;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.05), 
+                transparent);
+            transition: left 0.8s;
+        }
+
+        .social-link:hover::before {
+            left: 100%;
+        }
+
+        .social-link:hover {
+            background: rgba(255, 255, 255, 0.02);
+            border-color: rgba(255, 255, 255, 0.04);
+            transform: translateY(-3px) scale(1.01);
+            box-shadow: 
+                0 10px 20px rgba(0, 0, 0, 0.08),
+                0 0 30px rgba(255, 255, 255, 0.02);
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                align-items: flex-start;
+                padding: 30px 15px 60px 15px;
+            }
+
+            .luxury-card {
+                padding: 60px 45px 45px 45px;
+                margin: 20px 0;
+                position: relative;
+                max-width: 450px;
+            }
+
+            .name {
+                font-size: 3rem;
+            }
+
+            .avatar {
+                width: 100px;
+                height: 100px;
+            }
+
+            .info-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 8px;
+                padding: 12px 0;
+            }
+
+            .social-link {
+                padding: 12px 20px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="video-background">
+        <div class="background-video"></div>
+    </div>
+    
+   
+    <div class="overlay"></div>
+
+   
+    <div class="luxury-card">
+      
+        <!-- Avatar removed for full card display -->
+
+   
+        <h1 class="name">𝙕𝙚𝙤𝙣</h1>
+
+     
+        <div class="info-section">
+            <div class="info-item">
+                <span class="info-label">العمر</span>
+                <span class="info-value">𝟭𝟵</span>
+            </div>
+
+            <div class="info-item">
+                <span class="info-label">من</span>
+                <span class="info-value">𝐈𝐫𝐚𝐪</span>
+            </div>
+        </div>
+
+        
+        <div class="social-section">
+            <a href="https://t.me/addlist/lSjuihU9wKVhYmZi" class="social-link" target="_blank">
+                <span>قـنـواتي في تيليجرام</span>
+            </a>
+
+            <a href="https://t.me/zeon_f9" class="social-link" target="_blank">
+                <span>حسابي تيليجرام</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        function loadImage(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const avatarImage = document.getElementById('avatarImage');
+                    avatarImage.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const card = document.querySelector('.luxury-card');
+            
+            card.addEventListener('mousemove', function(e) {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 40;
+                const rotateY = (centerX - x) / 40;
+                
+                card.style.transform = `translateY(-10px) scale(1.02) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                card.style.transform = 'translateY(0) scale(1) rotateX(0deg) rotateY(0deg)';
+            });
+        });
+    </script>
+</body>
+</html>
